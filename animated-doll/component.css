@@ -1,0 +1,50 @@
+.doll-eyes {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 900 / 1147;
+  pointer-events: none;
+}
+
+.doll-eyes > .doll-eyes__layer[data-layer] {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: contain;
+  object-position: center;
+  mix-blend-mode: normal;
+  transform: none;
+}
+
+.doll-eyes > .doll-eyes__layer[hidden] {
+  display: none;
+}
+
+.doll-eyes > :is(.gaze-art,.doll-expression,.doll-hair) { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+.animated-doll{ position:relative; display:block; width:100%; max-width:100%; aspect-ratio:900 / 1147; isolation:isolate; pointer-events:none; }
+.animated-doll > img, .animated-doll > .doll-eyes { position:absolute; inset:0; width:100%; height:100%; max-width:none; object-fit:contain; }
+.animated-doll > .doll-eyes { visibility:hidden; }
+.animated-doll[data-ready="true"] > .doll-eyes { visibility:visible; }
+.animated-doll[data-ready="true"] > img { visibility:hidden; }
+@media (prefers-reduced-motion: reduce) {
+  .animated-doll[data-ready="true"] > .doll-eyes { visibility:hidden; }
+  .animated-doll[data-ready="true"] > img { visibility:visible; }
+}
+
+
+.numbers-portrait {
+  aspect-ratio: 1302 / 1208;
+  pointer-events: none;
+}
+
+/* Register the export's artwork inside the original 1302 × 1208 frame. */
+.numbers-portrait > .animated-doll {
+  position: absolute;
+  top: 0.25%;
+  left: 15.21%;
+  width: 71.75%;
+}

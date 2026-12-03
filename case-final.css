@@ -1,0 +1,3 @@
+#case-dialog #dialog-title{text-indent:-9999px}
+html[data-editing=true] #case-dialog #dialog-title{text-indent:0}
+#case-dialog #dialog-title .case-heading-vector{height:120%}
