@@ -21,26 +21,145 @@
 </script>
 <noscript><div><img src="https://mc.yandex.ru/watch/114960946" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 <!-- /Yandex.Metrika counter -->
-<!-- Portfolio Analytics -->
+
+<!-- Portfolio Analytics 2.1 -->
 <script>
 (function () {
     const endpoint = "https://script.google.com/macros/s/AKfycbxdR3a20RGGix2fWaKNXC-1esWHOFHtYVGu5aUoS44gLN16olXVzRW2dWB5Os8CIQY/exec";
 
-    fetch(endpoint, {
-        method: "POST",
-        mode: "no-cors",
-        credentials: "omit",
-        keepalive: true,
-        body: new URLSearchParams({
-            site: "OLD",
-            event: "page_view"
-        })
-    }).catch(function (error) {
-        console.warn("Portfolio Analytics:", error);
-    });
+    const sites = {
+        "sweetpieceofhire.github.io": "OLD",
+        "your-next-hire.github.io": "NEW"
+    };
+
+    const site = sites[location.hostname];
+    if (!site) return;
+
+    const params = new URLSearchParams(location.search);
+    const mode = params.get("analytics");
+
+    const rawRef = params.get("ref") || "";
+
+    const ref = site === "NEW" && /^[a-f0-9]{12}$/i.test(rawRef)
+        ? rawRef.toLowerCase() : "";
+
+    const channels = ["cover", "form", "chat", "task"];
+    const rawVia = params.get("via") || "";
+    const via = ref && channels.includes(rawVia)
+        ? rawVia : "";
+
+    let source = "";
+
+    try {
+        source = document.referrer
+            ? new URL(document.referrer).hostname
+            : "";
+    } catch (e) {}
+
+    function send(event) {
+        fetch(endpoint, {
+            method: "POST",
+            mode: "no-cors",
+            credentials: "omit",
+            keepalive: true,
+            referrerPolicy: "no-referrer",
+            body: new URLSearchParams({
+                site: site,
+                event: event,
+                ref: ref,
+                source: source,
+                via: via
+            })
+        }).catch(function (error) {
+            console.warn("Portfolio Analytics:", error);
+        });
+    }
+
+    // Тестовые посещения
+    if (mode === "test") {
+        send("test");
+        return;
+    }
+
+    // Исключение собственных посещений
+    try {
+        if (mode === "off") {
+            localStorage.setItem("analytics_disabled", "1");
+            return;
+        }
+
+        if (mode === "on") {
+            localStorage.removeItem("analytics_disabled");
+            return;
+        }
+
+        if (localStorage.getItem("analytics_disabled") === "1") {
+            return;
+        }
+    } catch (e) {}
+
+    if (mode === "off" || mode === "on") return;
+
+    // Проверяем выбор посетителя в текущей вкладке
+    try {
+        const choice = sessionStorage.getItem("pa_consent");
+
+        if (choice === "yes") {
+            send("page_view");
+            return;
+        }
+
+        if (choice === "no") return;
+    } catch (e) {}
+
+    // Уведомление об аналитике
+    function showNotice() {
+        const box = document.createElement("div");
+
+        box.style.cssText =
+            "position:fixed;bottom:12px;left:12px;right:12px;" +
+            "max-width:580px;padding:16px;background:#fff;" +
+            "color:#222;border:1px solid #ddd;border-radius:12px;" +
+            "box-shadow:0 4px 24px #0002;z-index:99999;" +
+            "font:14px/1.5 system-ui;";
+
+        box.innerHTML =
+            "<strong>Спасибо, что заглянули!</strong>" +
+            "<p>Я измеряю эффективность портфолио: " +
+            "учитываю открытия сайта, источник перехода " +
+            "и код ссылки, если она связана с откликом. " +
+            "Вашу личность мой счетчик не устанавливает.</p>" +
+            '<button type="button" data-choice="yes">Разрешить аналитику</button> ' +
+            '<button type="button" data-choice="no">Без аналитики</button>';
+
+        box.querySelectorAll("button").forEach(function (button) {
+            button.style.cssText =
+                "padding:8px 12px;margin:4px;cursor:pointer;";
+
+            button.addEventListener("click", function () {
+                const choice = button.dataset.choice;
+
+                try {
+                    sessionStorage.setItem("pa_consent", choice);
+                } catch (e) {}
+
+                if (choice === "yes") send("page_view");
+                box.remove();
+            });
+        });
+
+        document.body.appendChild(box);
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", showNotice);
+    } else {
+        showNotice();
+    }
 })();
 </script>
-<!-- /Portfolio Analytics -->
+<!-- /Portfolio Analytics 2.1 -->
+
 <a class="skip" href="#main"><edit-text data-edit-id="page.001">К содержимому</edit-text></a>
 <header class="header wrap"><a class="wordmark" href="#" aria-label="На главную"><edit-text class="desktop-copy" data-edit-id="page.002">КАТЕРИНА</edit-text><edit-text data-edit-id="page.mobile.name" class="mobile-copy">КАТЯ</edit-text><span>®</span></a><p class="header-note"><edit-text class="desktop-copy" data-edit-id="page.003">вы попросили немного рассказать о себе</edit-text><edit-text data-edit-id="page.mobile.intro" class="mobile-copy">давайте знакомиться быстрее, нам еще работать вместе</edit-text></p><a class="status" href="#finish"><i></i><edit-text data-edit-id="page.006"> Открыта к предложениям</edit-text></a></header>
 <main id="main">
