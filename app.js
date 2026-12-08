@@ -1,4 +1,5 @@
 const $=s=>document.querySelector(s);
+$('#why .why-image img')?.addEventListener('contextmenu',event=>event.preventDefault());
 // Show saved or draft text whenever it differs from the approved static artwork.
 document.querySelectorAll('headline-line').forEach(line=>{
   const copy=line.querySelector('headline-copy');

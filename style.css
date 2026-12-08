@@ -385,8 +385,9 @@ html:not([data-editing=true]) .stat-extra-line[data-edit-empty],html:not([data-e
 .why-reference .reason>span{font-family:Impact,'Arial Narrow',sans-serif;font-size:4.3cqw;font-weight:900;line-height:1;color:#ff540c;letter-spacing:-.15cqw;margin:0;-webkit-text-stroke:.1cqw currentColor}
 .why-reference .reason h3{font:900 1.72cqw/1.15 Arial,Helvetica,sans-serif;letter-spacing:-.035cqw;text-transform:uppercase}
 .why-reference .reason p{font:400 1.38cqw/1.25 Arial,Helvetica,sans-serif;color:#171715;margin-top:.65cqw;max-width:none}
-.why-reference .why-image{grid-column:2;grid-row:1;width:100%;margin:0;position:relative}
-.why-reference .why-image img{width:100%;height:auto;filter:none;mix-blend-mode:normal;transform:none}
+.why-reference .why-image{grid-column:2;grid-row:1;width:100%;margin:0;position:relative;aspect-ratio:1269/1240;overflow:clip}
+/* Preserve the previous frame and align the opaque artwork within it. */
+.why-reference .why-image img{position:absolute;top:1.3%;left:-9.91%;width:115%;max-width:none;height:auto;filter:none;mix-blend-mode:normal;transform:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 @media(min-width:701px) and (max-width:1100px){.why-reference .why-grid{width:min(calc(100% - 96px),calc((100svh - 140px)*1.78))}}
 @media(max-width:700px){
  .why-reference{padding-block:40px}
